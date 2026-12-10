@@ -8,7 +8,6 @@ const stage=new URLSearchParams(location.search).get('scene');
 if(stage!==null&&/^[0-6]$/.test(stage)){
  for(const link of document.querySelectorAll('a[href="./index.html"]')){
   link.href='./index.html?scene='+stage;link.textContent='← Reprendre la traversée';
-  link.addEventListener('click',event=>{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back();}});
  }
 }
 </script></body></html>
