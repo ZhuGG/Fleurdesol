@@ -1,0 +1,44 @@
+/* Épreuve de lecture : même papier et même animation, commandes éditorialisées. */
+footer { z-index: 4; justify-content: space-between; gap: .75rem; }
+footer #gesture {
+  max-width: 29ch; margin: 0; color: #594350;
+  font: .78rem/1.35 "Courier New", monospace; letter-spacing: 0;
+}
+footer #gesture[hidden] { display: none; }
+.edition-controls { display: flex; align-items: center; gap: .5rem; margin-inline-start: auto; }
+#tour-place { margin-right: .25rem; color: #493547; }
+footer #step {
+  display: inline-flex; gap: .6rem; width: auto; height: auto; min-height: 44px;
+  padding: .4rem .8rem .4rem 1rem; border: 1px solid #683e37; border-radius: 2px;
+  background: #59332e; color: #fff5eb; white-space: nowrap; letter-spacing: 0;
+}
+footer #step:hover { background: #714136; }
+footer #step span { font: 600 .95rem/1.1 Georgia, serif; margin: 0; }
+footer #step img { width: 23px; height: 23px; filter: brightness(0) invert(1); }
+footer #back:disabled { display: none; }
+#scene-note {
+  display: inline-flex; align-items: center; gap: .4em; min-height: 32px;
+  margin-top: .2rem; color: #5a3129; pointer-events: auto; cursor: pointer;
+  font: 600 .77rem/1.25 "Courier New", monospace; text-underline-offset: .24em;
+}
+#scene-note[hidden] { display: none; }
+#scene-note span { text-decoration: none; }
+main :is(a,button):focus-visible, main#world:focus-visible { outline: 2px solid #683e37; outline-offset: 3px; }
+main#world:focus-visible { outline-offset: -3px; }
+article[data-intro=true] h1 { text-wrap: balance; }
+article[data-intro=true] #position { color: #493547; }
+.edition-fallback { margin: 0; padding: 1rem; background: #f2e7e5; }
+@media (max-width: 700px) {
+  footer #gesture { font-size: .67rem; max-width: 18ch; }
+  footer #step { padding-inline: .62rem; gap: .3rem; }
+  footer #step span { font-size: .84rem; }
+  .edition-controls { gap: .35rem; }
+  #scene-note { margin-top: 0; }
+}
+@media (max-width: 360px), (max-height: 500px) and (orientation: landscape) {
+  footer #gesture { display: none; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  footer #step, footer #back { min-height: 36px; height: 36px; }
+  #scene-note { min-height: 22px; }
+}

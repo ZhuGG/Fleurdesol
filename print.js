@@ -77,10 +77,13 @@ function fossils(){
  for(let j=0;j<62;j++){g.beginPath();for(let x=-330;x<=330;x+=5){const y=-145+j*4.8+6*Math.sin(x*.012+j*.12)+2*Math.sin(x*.049);g.lineTo(x,y);}g.stroke();}
 }
 const legend=['Litière','Richesse du sol','Biomasse des captures','Abondance des populations','Risque d’extinction','La sixième ?',''];
-const metrics=['À fleur de sol.','≈ 6 espèces sur 10','24 % restent','−73 %','≈ 1 sur 4','Cinq extinctions','Depuis quand y en avait-il moins ?'];
+const metrics=['À fleur de sol.','≈ 6 espèces sur 10','−76 %','−73 %','≈ 1 sur 4','Cinq extinctions','Depuis quand y en avait-il moins ?'];
 const context=['','dans le sol · estimation 2023','insectes volants · 63 sites allemands · 1989–2016','indice des populations de vertébrés suivies · 1970–2022','poissons, odonates et décapodes d’eau douce évalués · 2025','seuil fossile sur un temps géologiquement bref',''];
 const notes=['sol','sol','biomasse','abondance','eau','extinction','empreinte'];
 const back=document.querySelector('#back');
+const sceneNote=document.querySelector('#scene-note'), gesture=document.querySelector('#gesture');
+const nextLabels=['Entrer dans l’estampe','Vers les insectes','Vers les populations','Vers l’eau douce','Vers les fossiles','Revenir à la litière','Recommencer'];
+const noteLabels=['','Source et incertitude','D’où vient ce chiffre ?','Comprendre cet indice','Voir les espèces étudiées','','Relire les notes'];
 function describe(id){
  if(current===id)return;
  current=id;paceView.hidden=id!==5;
@@ -95,12 +98,17 @@ function describe(id){
  world.dataset.aquatic=String(id===4);
  article.dataset.intro=String(!id);
  document.querySelector('#habitat').textContent=observations[id][0];
- document.querySelector('#position').textContent=observations[id][1];
+ document.querySelector('#position').textContent=id===0?'Sous nos pas, un monde vivant. En sept planches, suivons les traces de ce qui disparaît.':observations[id][1];
  inkGraphic(id);
  document.querySelector('nav a').href='notes.html?scene='+id+'#'+notes[id];
- step.innerHTML='<img alt="" src="signes/'+(id===6?'retour':'avance')+'.svg">';
+ sceneNote.href='notes.html?scene='+id+'#'+notes[id];
+ sceneNote.hidden=!noteLabels[id];
+ sceneNote.firstChild.textContent=noteLabels[id]+' ';
+ gesture.hidden=id!==0;
+ step.querySelector('span').textContent=nextLabels[id];
+ step.querySelector('img').src='signes/'+(id===6?'retour':'avance')+'.svg';
  if(id===6)document.querySelector('#position').textContent='Retrouvez votre trace.';
- step.title=id===6?'Recommencer':'Avancer';step.setAttribute('aria-label',step.title);
+ step.removeAttribute('aria-label');
  article.dataset.end=String(id===6);
  back.disabled=id===0;back.title=id?'Revenir à « '+observations[id-1][0]+' »':'Début du parcours';step.title=id<6?'Avancer vers « '+observations[id+1][0]+' »':'Recommencer';document.querySelector('#tour-place').textContent=(id+1)+' / 7';
 }
