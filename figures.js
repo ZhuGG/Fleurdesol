@@ -1,9 +1,9 @@
 const observations=[
  ['Litière forestière','Quel monde disparaît quand une forêt se tait ?','Effleurez la gravure.'],
  ['La vie sous nos pas','Part estimée des espèces sur Terre qui habitent le sol.','Sol · estimation 2023'],
- ['Le poids du vol','Biomasse saisonnière des insectes volants capturés dans 63 aires protégées allemandes.','Captures · 1989–2016'],
- ['La mémoire du ciel','Variation de l’indice mondial des populations de vertébrés suivies.','Indice Planète vivante · 1970–2022'],
- ['Risque d’extinction · eau douce','Espèces menacées parmi les poissons, libellules, demoiselles et crustacés décapodes étudiés.','Eau douce · évaluation 2025'],
+ ['Le poids du vol','Dans 63 aires protégées d’Allemagne, entre 1989 et 2016.','Captures · 1989–2016'],
+ ['La mémoire du ciel','L’indice synthétise l’évolution de 35 803 populations suivies de 1970 à 2022.','Indice Planète vivante · 1970–2022'],
+ ['Risque d’extinction · eau douce','Parmi les poissons, libellules, demoiselles et crustacés décapodes d’eau douce évalués.','Eau douce · évaluation 2025'],
  ['Le temps de la roche','Si ces 500 millions d’années tenaient sur 1 km, la période 1900–2014 occuperait 0,23 mm.','Repère paléontologique'],
  ['Retour à la litière','Repassez sur la trace de votre premier geste.','']
 ];

@@ -81,6 +81,9 @@ const metrics=['À fleur de sol.','≈ 6 espèces sur 10','−76 %','−73 %','�
 const context=['','dans le sol · estimation 2023','insectes volants · 63 sites allemands · 1989–2016','indice des populations de vertébrés suivies · 1970–2022','poissons, odonates et décapodes d’eau douce évalués · 2025','seuil fossile sur un temps géologiquement bref',''];
 const notes=['sol','sol','biomasse','abondance','eau','extinction','empreinte'];
 const back=document.querySelector('#back');
+const measure=document.querySelector('#measure'),position=document.querySelector('#position');
+const measureLabels={2:'Biomasse saisonnière des insectes volants capturés',3:'Indice d’abondance des populations de vertébrés suivies',4:'Espèces évaluées menacées d’extinction'};
+function describePosition(text){if(position.textContent!==text)position.textContent=text;}
 const sceneNote=document.querySelector('#scene-note'), gesture=document.querySelector('#gesture');
 const nextLabels=['Entrer dans l’estampe','Vers les insectes','Vers les populations','Vers l’eau douce','Vers les fossiles','Revenir à la litière','Recommencer'];
 const noteLabels=['','Source et incertitude','D’où vient ce chiffre ?','Comprendre cet indice','Voir les espèces étudiées','','Relire les notes'];
@@ -98,7 +101,10 @@ function describe(id){
  world.dataset.aquatic=String(id===4);
  article.dataset.intro=String(!id);
  document.querySelector('#habitat').textContent=observations[id][0];
- document.querySelector('#position').textContent=id===0?'Sous nos pas, un monde vivant. En sept planches, suivons les traces de ce qui disparaît.':observations[id][1];
+ measure.textContent=measureLabels[id]||'';
+ measure.hidden=!measureLabels[id];
+ if(measure.hidden)title.removeAttribute('aria-describedby');else title.setAttribute('aria-describedby','measure');
+ describePosition(id===0?'Sous nos pas, un monde vivant. En sept planches, suivons les traces de ce qui disparaît.':observations[id][1]);
  inkGraphic(id);
  document.querySelector('nav a').href='notes.html?scene='+id+'#'+notes[id];
  sceneNote.href='notes.html?scene='+id+'#'+notes[id];
@@ -107,7 +113,7 @@ function describe(id){
  gesture.hidden=id!==0;
  step.querySelector('span').textContent=nextLabels[id];
  step.querySelector('img').src='signes/'+(id===6?'retour':'avance')+'.svg';
- if(id===6)document.querySelector('#position').textContent='Retrouvez votre trace.';
+ if(id===6)describePosition('Retrouvez votre trace.');
  step.removeAttribute('aria-label');
  article.dataset.end=String(id===6);
  back.disabled=id===0;back.title=id?'Revenir à « '+observations[id-1][0]+' »':'Début du parcours';step.title=id<6?'Avancer vers « '+observations[id+1][0]+' »':'Recommencer';document.querySelector('#tour-place').textContent=(id+1)+' / 7';
@@ -195,9 +201,9 @@ function render(time){
  article.style.opacity=noteOpacity;
  if(id===1){
   const detail=id===1?'Un mètre carré de sol abrite typiquement 5 à 150 vers de terre selon le modèle de Phillips et al. (2019).':'À l’échelle mondiale, environ un million d’espèces animales et végétales étaient estimées menacées en 2019 (IPBES).';
-  document.querySelector('#position').textContent=held?detail:observations[id][1];
+  describePosition(held?detail:observations[id][1]);
  }
- if(id===3)document.querySelector('#position').textContent=(held||time<pastUntil)?'En 1970, des populations avaient déjà décliné. Ces pertes échappent à la comparaison.':observations[3][1];
+ if(id===3)describePosition((held||time<pastUntil)?'La comparaison commence en 1970. Les pertes antérieures ne sont pas comptées.':observations[3][1]);
  screen.setTransform(dpr,0,0,dpr,0,0);screen.clearRect(0,0,w,h);
  if(ready){
   const narrow=w<=700;
@@ -216,17 +222,23 @@ function render(time){
   // Overprint the engraved key plate; wet pigment slips slightly out of register.
   if(modes[4]>0)advanceSwim(dt,t,modes[4]);
   const keyOpacity=(.43+.4*modes[4])*(1-Math.sin(Math.PI*f)**2);
-  screen.globalAlpha=keyOpacity;
-  movingProof(id);
-  screen.globalAlpha=1;
+  // The sky is etched by its moving grains alone: a fixed bird plate
+  // otherwise becomes a second, immobile silhouette as the flock disperses.
+  if(id!==3){
+   screen.globalAlpha=keyOpacity;
+   movingProof(id);
+   screen.globalAlpha=1;
+  }
   focusAmount+=(Number(held)-focusAmount)*(reduced?1:1-Math.exp(-dt/180));
   if(focusAmount>.015){
    const radius=24+focusAmount*74;
    screen.save();
-   screen.beginPath();screen.arc(px,py,radius,0,Math.PI*2);screen.clip();
-   screen.globalAlpha=.73*focusAmount*(1-Math.sin(Math.PI*f)**2);
-   screen.translate(px,py);screen.scale(1+.4*focusAmount,1+.4*focusAmount);
-   screen.translate(-px,-py);movingProof(id);
+   if(id!==3){
+    screen.beginPath();screen.arc(px,py,radius,0,Math.PI*2);screen.clip();
+    screen.globalAlpha=.73*focusAmount*(1-Math.sin(Math.PI*f)**2);
+    screen.translate(px,py);screen.scale(1+.4*focusAmount,1+.4*focusAmount);
+    screen.translate(-px,-py);movingProof(id);
+   }
    screen.restore();
    screen.beginPath();screen.strokeStyle='#a0524166';screen.lineWidth=.85;
    screen.setLineDash([2,4]);screen.arc(px,py,radius,0,Math.PI*2);screen.stroke();screen.setLineDash([]);
@@ -290,7 +302,6 @@ function render(time){
  }
  river(time);
  mediumMotion(time);
- if(current===3&&(held||time<pastUntil))priorTraces();
  traceWaves(time);
  forestEcho(time);
  wetInk(time);
@@ -392,11 +403,6 @@ function forestEcho(time){
 }
 
 let pastUntil=0;
-function priorTraces(){
- screen.save();screen.setTransform(dpr,0,0,dpr,0,0);screen.globalAlpha=.5;
- for(let i=0;i<16;i++){const x=w*(.24+.64*rand(i+319)),y=h*(.55+.18*rand(i+623));screen.drawImage(proofs[0],110+i*34,240+i%4*22,24,25,x,y,18,18);}
- screen.restore();
-}
 function river(time){
  const water=smooth(1-Math.abs(travel-4)/.95);if(!water)return;
  const t=reduced?0:time/1000;screen.save();screen.setTransform(dpr,0,0,dpr,0,0);

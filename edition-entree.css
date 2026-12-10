@@ -42,3 +42,19 @@ article[data-intro=true] #position { color: #493547; }
   footer #step, footer #back { min-height: 36px; height: 36px; }
   #scene-note { min-height: 22px; }
 }
+
+/* Chaque valeur garde sa mesure, même pendant le geste d’exploration. */
+article #measure {
+  margin: .25rem 0 0; max-width: 33ch;
+  font: 600 clamp(.875rem, 1.24vw, 1.1rem)/1.28 Georgia, serif;
+  color: #473143;
+}
+article #measure:not([hidden]) ~ #position {
+  margin-top: .45rem; font-size: clamp(.85rem, 1.1vw, 1rem);
+}
+@media (max-width: 700px) {
+  article #measure { max-width: 38ch; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  article #measure, article #measure:not([hidden]) ~ #position { font-size: .79rem; }
+}
